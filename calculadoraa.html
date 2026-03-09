@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Calculadora Multifunción</title>
+
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        background: #e6f0ff;
+        font-family: "Poppins", sans-serif;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .calc {
+        width: 330px;
+        background: #ffffff;
+        border-radius: 20px;
+        padding: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        border: 3px solid #1e5aff;
+    }
+
+    .calc h1 {
+        text-align: center;
+        color: #1e5aff;
+        margin-bottom: 20px;
+        font-size: 24px;
+    }
+
+    .section {
+        background: #f2f6ff;
+        border-left: 5px solid #1e5aff;
+        padding: 15px;
+        border-radius: 10px;
+        margin-bottom: 20px;
+    }
+
+    h2 {
+        margin: 0 0 10px 0;
+        font-size: 18px;
+        color: #1e5aff;
+    }
+
+    input, select {
+        width: 100%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 8px;
+        border: 1px solid #1e5aff;
+        font-size: 14px;
+        background: white;
+    }
+
+    button {
+        width: 100%;
+        padding: 10px;
+        background: #1e5aff;
+        color: white;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
+        cursor: pointer;
+        margin-top: 5px;
+    }
+
+    button:hover {
+        background: #003ecb;
+    }
+
+    p {
+        background: #dce7ff;
+        padding: 10px;
+        border-radius: 8px;
+        margin-top: 10px;
+        font-size: 14px;
+        color: #00308f;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="calc">
+    <h1>Calculadora</h1>
+
+    <!-- TEMPERATURA -->
+    <div class="section">
+        <h2>🌡️ Temperatura</h2>
+        <input type="number" id="tempValor" placeholder="Valor">
+        <select id="tempUnidad">
+            <option value="C">Celsius (°C)</option>
+            <option value="F">Fahrenheit (°F)</option>
+            <option value="K">Kelvin (K)</option>
+        </select>
+        <button onclick="convertirTemp()">Convertir</button>
+        <p id="resultadoTemp"></p>
+    </div>
+
+    <!-- IMC -->
+    <div class="section">
+        <h2>💪 IMC</h2>
+        <input type="number" id="peso" placeholder="Peso (kg)">
+        <input type="number" id="altura" placeholder="Altura (m)">
+        <button onclick="calcularIMC()">Calcular IMC</button>
+        <p id="resultadoIMC"></p>
+    </div>
+
+    <!-- CALORÍAS -->
+    <div class="section">
+        <h2>🍎 Calorías</h2>
+        <input type="text" id="alimento" placeholder="Alimento">
+        <input type="number" id="gramos" placeholder="Gramos">
+        <button onclick="calcularCalorias()">Calcular</button>
+        <p id="resultadoCalorias"></p>
+    </div>
+
+</div>
+
+<script>
+// ---------------- TEMPERATURA ----------------
+function convertirTemp() {
+    let valor = parseFloat(document.getElementById("tempValor").value);
+    let unidad = document.getElementById("tempUnidad").value;
+
+    let C, F, K;
+
+    if (unidad === "C") {
+        C = valor;
+        F = (valor * 9/5) + 32;
+        K = valor + 273.15;
+    } else if (unidad === "F") {
+        C = (valor - 32) * 5/9;
+        F = valor;
+        K = C + 273.15;
+    } else {
+        K = valor;
+        C = valor - 273.15;
+        F = (C * 9/5) + 32;
+    }
+
+    document.getElementById("resultadoTemp").innerHTML =
+        `Celsius: ${C.toFixed(2)} °C<br>
+         Fahrenheit: ${F.toFixed(2)} °F<br>
+         Kelvin: ${K.toFixed(2)} K`;
+}
+
+// ---------------- IMC ----------------
+function calcularIMC() {
+    let peso = parseFloat(document.getElementById("peso").value);
+    let altura = parseFloat(document.getElementById("altura").value);
+
+    let imc = peso / (altura * altura);
+    let estado = "";
+
+    if (imc < 18.5) estado = "Bajo peso";
+    else if (imc < 25) estado = "Normal";
+    else if (imc < 30) estado = "Sobrepeso";
+    else estado = "Obesidad";
+
+    document.getElementById("resultadoIMC").innerHTML =
+        `IMC: ${imc.toFixed(2)} → ${estado}`;
+}
+
+// ---------------- CALORÍAS ----------------
+const tablaCalorias = {
+    "manzana": 0.52,
+    "banana": 0.89,
+    "pollo": 1.65,
+    "arroz": 1.30,
+    "pan": 2.65,
+    "huevo": 1.55
+};
+
+function calcularCalorias() {
+    let alimento = document.getElementById("alimento").value.toLowerCase();
+    let gramos = parseFloat(document.getElementById("gramos").value);
+
+    if (!tablaCalorias[alimento]) {
+        document.getElementById("resultadoCalorias").innerHTML =
+            "Ese alimento no está en la base de datos.";
+        return;
+    }
+
+    let calorias = tablaCalorias[alimento] * gramos;
+
+    document.getElementById("resultadoCalorias").innerHTML =
+        `Calorías: ${calorias.toFixed(2)} kcal`;
+}
+</script>
+
+</body>
+</html>
